@@ -2,6 +2,7 @@
 set -e  # Exit immediately if a command exits with a non-zero status
 
 echo "Starting ............................"
+cd ~
 
 ########################################################
 # Update System
@@ -90,6 +91,31 @@ else
     sudo apt install -y code
     code --version
     echo "[Success] VSCode installed successfully."
+fi
+
+# LaTeX and VSCode LaTeX Workshop
+echo ""
+echo ""
+echo "=========================================="
+echo "Installing LaTeX tools and VSCode extension..."
+echo "=========================================="
+
+if command -v latexmk &> /dev/null \
+    && command -v pdflatex &> /dev/null \
+    && kpsewhich fontawesome5.sty &> /dev/null; then
+    echo "[Skip] LaTeX tools and Font Awesome package are already installed."
+else
+    sudo apt install -y latexmk texlive-latex-extra texlive-fonts-extra
+    latexmk --version | head -n 1
+    pdflatex --version | head -n 1
+    echo "[Success] LaTeX tools and common packages installed successfully."
+fi
+
+if code --list-extensions | grep -Fxq "james-yu.latex-workshop"; then
+    echo "[Skip] VSCode LaTeX Workshop extension is already installed."
+else
+    code --install-extension james-yu.latex-workshop
+    echo "[Success] VSCode LaTeX Workshop extension installed successfully."
 fi
 
 # Git
@@ -219,4 +245,3 @@ echo "#######################################################################"
 echo "All Setup Completed Successfully!"
 echo "Please reboot or log out and back in."
 echo "#######################################################################"
-
